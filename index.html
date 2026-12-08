@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Курс для подростков 12–17 лет: создай свой первый ИИ-мультфильм за 6 дней</title>
+  <meta name="description" content="Онлайн-курс для подростков 12–17 лет. За 6 дней ты создашь свой первый мультфильм с помощью нейросетей. Нужен только компьютер: быть айтишником не обязательно, с настройками поможет техподдержка.">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:title" content="Создай свой первый ИИ-мультфильм за 6 дней">
+  <meta property="og:description" content="Онлайн-курс для подростков 12–17 лет. Живые занятия с педагогом, группа до 6 человек одного возраста.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/neon.css">
+  <!-- Подростковая айдентика: тёмный фон, кислотный лайм, фиолетовый. Все отличия от детского сайта лежат в teen.css. -->
+  <link rel="stylesheet" href="css/teen.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+
+<!-- Иконки для таблицы сравнения. Рисуются один раз. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icFeed" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 19l8 5-8 5z"/><path d="M21 38h6"/></symbol>
+  <symbol id="icGame" viewBox="0 0 48 48"><path d="M14 15h20a9 9 0 0 1 9 9v4a7 7 0 0 1-12.500 4.300L28 29h-8l-2.500 3.300A7 7 0 0 1 5 28v-4a9 9 0 0 1 9-9z"/><path d="M14 20v6M11 23h6"/><circle cx="32" cy="21" r="1.200"/><circle cx="36" cy="25" r="1.200"/></symbol>
+  <symbol id="icGift" viewBox="0 0 48 48"><rect x="7" y="20" width="34" height="22" rx="3"/><path d="M4 14h40v6H4zM24 14v28M24 14c-9-11-15 0 0 0zm0 0c9-11 15 0 0 0z"/></symbol>
+  <symbol id="icCoin" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="26" rx="5"/><path d="M5 20h38"/><path d="M21 26v8M21 26h4a2.500 2.500 0 0 1 0 5h-6M19 33.500h5"/></symbol>
+</svg>
+
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ ШАПКА ============ -->
+<header class="header" id="header">
+  <div class="container header__row">
+    <a class="brand" href="#top" aria-label="Курс ИИ-мультфильмов, проект образовательного центра «Перезагрузка»">
+      <span class="brand__logo"><img src="img/logo.png" alt="" width="38" height="38"></span>
+      <span class="brand__text"><b data-course-name>Курс ИИ-мультфильмов</b>проект центра «Перезагрузка»</span>
+    </a>
+    <nav class="header__nav" aria-label="Разделы">
+      <a href="#films">Работы</a>
+      <a href="#path">Куда ведёт</a>
+      <a href="#format">Программа</a>
+      <a href="#author">Кто ведёт</a>
+      <a href="#price">Цена</a>
+    </nav>
+    <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Выключить снег" title="Снег">❄</button>
+    <a class="btn btn--small" href="#signup" data-goal="cta_header">Занять место</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
+<section class="hero" data-section="hero">
+  <div class="container hero__grid hero__grid--plain">
+    <div class="hero__text">
+      <div class="hero__tags">
+        <p class="pill pill--big"><span class="pill__dot"></span><span>Онлайн-курс «<span data-course-name>ИИ-мультфильм</span>»</span><span data-start-wrap> · старт <span data-start-date>15 декабря</span></span></p>
+        <p class="pill pill--big pill--age">Тебе от 12 до 17</p>
+      </div>
+      <h1>Создай свой первый <mark>ИИ&#8209;мультфильм</mark> за&nbsp;6&nbsp;дней</h1>
+      <p class="hero__lead">Неважно, 12 тебе или 17. Нужен компьютер и желание учиться, остальному научим. С этого навыка начинаются твои собственные проекты и твой собственный заработок.</p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--big" href="#signup" id="heroCta" data-goal="cta_hero">Занять место</a>
+        <a class="btn btn--ghost btn--big" href="#films" data-goal="cta_films">Смотреть примеры</a>
+      </div>
+      <p class="hero__price"><span data-price-wrap><b data-price-first>5000 ₽</b> за весь курс: 6 занятий по 60 минут. </span>Заявка ещё не оплата: сначала ответим на вопросы, твои и родителей.</p>
+    </div>
+
+    <!-- 3D-объект: вращающийся куб на орбитах. Только украшение. -->
+    <div class="holo" aria-hidden="true">
+      <div class="holo__glow"></div>
+      <div class="holo__stage">
+        <div class="holo__ring"></div>
+        <div class="holo__ring holo__ring--b"></div>
+        <div class="holo__cube"><i>AI</i><i>▶</i><i>REC</i><i>06</i><i>4K</i><i>◎</i></div>
+      </div>
+    </div>
+
+    <div class="hero__extras">
+      <ul class="hero__facts">
+        <li>нужен только компьютер</li>
+        <li>быть айтишником не нужно</li>
+        <li>техподдержка поможет с настройкой</li>
+      </ul>
+      <a class="hero__trust" href="#author">
+        <!-- Круглое фото появится само, когда в папке assets будет файл lilia-avatar.jpg -->
+        <span class="hero__ava" data-media-box hidden><img data-src="assets/lilia-avatar.jpg" alt="" width="44" height="44" hidden></span>
+        <span>Все занятия ведёт автор курса <b data-author-name>Лилия Пошивайлова</b>, педагог и руководитель центра «Перезагрузка»</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ВИТРИНА: ОРИЕНТИРЫ ПО КАРТИНКЕ ============ -->
+<!-- Две бегущие ленты собираются из списка CLIPS в начале js/main.js.
+     Ролики лежат в папке video/clips. Ниже, когда появятся работы учеников, сами покажутся карточки из FILMS. -->
+<section class="section reel" data-section="films" id="films">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Ориентир</p>
+        <h2>Картинка такого уровня это <mark>твоя цель</mark></h2>
+      </div>
+    </div>
+    <p class="lead">Неоновые города, роботы, драконы, космос. Нейросети уже рисуют такие сцены по текстовому описанию. На курсе ты придумаешь героя и сюжет, научишься описывать кадры и соберёшь из них свой мультфильм.</p>
+    <p class="reel__label">Короткие сцены <span>3-5 секунд</span></p>
+  </div>
+  <div class="reel__row reel__row--right" id="reelShort"></div>
+  <div class="container">
+    <p class="reel__label reel__label--long">Эпизоды <span>10-15 секунд</span></p>
+  </div>
+  <div class="reel__row" id="reelLong"></div>
+  <div class="container">
+    <!-- Ролики в лентах взяты с открытого видеостока Pexels (лицензия Pexels, коммерческое использование разрешено; список в video/clips/ИСТОЧНИКИ.txt). Когда появятся ролики, сделанные нейросетью,
+         и работы учеников, замените файлы в video/clips и верните формулировку «Создано нейросетью». -->
+    <p class="reel__note">Ролики в лентах взяты с открытого видеостока как ориентир по настроению и уровню картинки. Работы учеников появятся здесь после первой группы.</p>
+  </div>
+
+  <div class="container" id="filmsWrap" hidden>
+    <h3 class="path__title films__title">Мультфильмы наших учеников</h3>
+    <div class="films" id="filmsList"></div>
+  </div>
+</section>
+
+<!-- ============ 3. КУДА ЭТО ВЕДЁТ: МУЛЬТФИЛЬМ, ПОДАРОК, ПЕРВЫЕ ЗАКАЗЫ ============ -->
+<section class="section section--tint" data-section="path" id="path">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Куда это ведёт</p>
+        <h2>Первый мультфильм это только <mark>старт</mark></h2>
+      </div>
+    </div>
+    <p class="lead">За 6 дней ты сделаешь одну работу от идеи до титров. Дальше с этим навыком можно идти намного дальше.</p>
+
+    <div class="helpers route">
+      <article class="helper reveal">
+        <span class="helper__n">1</span>
+        <p class="helper__for">На курсе</p>
+        <h3>Создашь свой первый мультфильм</h3>
+        <p>Пройдёшь весь путь: идея, герой, кадры, оживление, голос, монтаж. В конце у тебя готовый ролик с твоим именем в титрах.</p>
+      </article>
+      <article class="helper reveal">
+        <span class="helper__n">2</span>
+        <p class="helper__for">Сразу после</p>
+        <h3>Сделаешь кому-то подарок</h3>
+        <p>Ролик-поздравление для друга, мамы или бабушки. Такого подарка точно больше ни у кого не будет, и это твоя первая работа, сделанная для другого человека.</p>
+      </article>
+      <article class="helper reveal">
+        <span class="helper__n">3</span>
+        <p class="helper__for">Дальше</p>
+        <h3>Возьмёшься за работы сложнее</h3>
+        <p>Заставка для канала, ролик для школьного проекта, анимация для чьей-то страницы. За такие работы уже платят, и с них начинается собственный заработок.</p>
+      </article>
+    </div>
+    <p class="route__note">Честно: мы не обещаем, что ты начнёшь зарабатывать сразу после курса. Мы даём навык и первую работу в портфолио. Дальше всё решает практика.</p>
+    <div class="gift__cta">
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_story">Хочу начать</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. ЗАЧЕМ ЭТО ТЕБЕ ============ -->
+<section class="section" data-section="why" id="why">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Зачем это тебе</p>
+        <h2>Почему учиться этому нужно <mark>сейчас</mark></h2>
+      </div>
+    </div>
+    <p class="lead">Нейросети уже рисуют клипы, заставки и рекламу. Людей, которые умеют ими управлять, пока мало, а среди твоих ровесников почти нет.</p>
+
+    <p class="thesis">Что это тебе даёт</p>
+
+    <div class="helpers">
+      <article class="helper reveal">
+        <span class="helper__n">1</span>
+        <h3>Самостоятельность</h3>
+        <p>Свои деньги на карманные расходы начинаются с навыка, за который готовы платить. Видео нужны блогерам, небольшим магазинам, школьным проектам. Курс это первый шаг в эту сторону.</p>
+      </article>
+      <article class="helper reveal">
+        <span class="helper__n">2</span>
+        <h3>Фора перед остальными</h3>
+        <p>Пока другие смотрят ролики, ты учишься их делать. Через пару лет умение работать с ИИ будут спрашивать везде. У тебя к этому времени уже будут опыт и готовые работы.</p>
+      </article>
+      <article class="helper reveal">
+        <span class="helper__n">3</span>
+        <h3>Результат, который видно</h3>
+        <p>Не конспект и не сертификат, а готовый мультфильм. Его можно показать друзьям, выложить в соцсети и положить в портфолио.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. СРАВНЕНИЕ: СМОТРЕТЬ ИЛИ СОЗДАВАТЬ ============ -->
+<section class="section" data-section="gift" id="gift">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Сравни</p>
+        <h2>На что уходит вечер и что от него остаётся</h2>
+      </div>
+    </div>
+    <p class="lead">Мы не против игр и ленты. Просто посмотри, что меняется, когда ты не только смотришь, но и создаёшь.</p>
+
+    <table class="gift">
+      <thead>
+        <tr>
+          <th scope="col">Как обычно</th>
+          <th scope="col">Что происходит</th>
+          <th scope="col" class="gift__course">Что меняет курс</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="reveal">
+            <th scope="row" data-label="Как обычно"><svg class="gift__pic gift__ico" aria-hidden="true"><use href="#icFeed"/></svg>Лента: шортсы, рилсы, клипы</th>
+            <td data-label="Что происходит">Час пролетел, а вспомнить нечего. Ты смотришь то, что сделали другие.</td>
+            <td class="gift__course" data-label="Что меняет курс">Ты оказываешься по другую сторону экрана: придумываешь и создаёшь то, что смотрят другие.</td>
+          </tr>
+          <tr class="reveal">
+            <th scope="row" data-label="Как обычно"><svg class="gift__pic gift__ico" aria-hidden="true"><use href="#icGame"/></svg>Игры</th>
+            <td data-label="Что происходит">Затягивает, потому что результат видно сразу. Но игра пройдена, и на руках ничего не остаётся.</td>
+            <td class="gift__course" data-label="Что меняет курс">Тот же азарт: описываешь сцену и через пару минут видишь её на экране. Только в конце у тебя свой фильм.</td>
+          </tr>
+          <tr class="reveal">
+            <th scope="row" data-label="Как обычно"><svg class="gift__pic gift__ico" aria-hidden="true"><use href="#icGift"/></svg>Подарки друзьям и близким</th>
+            <td data-label="Что происходит">Ищешь, что подарить, тратишь карманные и даришь примерно то же, что и все.</td>
+            <td class="gift__course" data-label="Что меняет курс">Даришь ролик, сделанный специально для человека. Курс стартует <span data-start-date>15 декабря</span>, так что первый подарок можно успеть к праздникам.</td>
+          </tr>
+          <tr class="reveal">
+            <th scope="row" data-label="Как обычно"><svg class="gift__pic gift__ico" aria-hidden="true"><use href="#icCoin"/></svg>Карманные деньги</th>
+            <td data-label="Что происходит">Просишь у родителей и каждый раз объясняешь, зачем.</td>
+            <td class="gift__course" data-label="Что меняет курс">Осваиваешь навык, за который платят. Не сразу и не автоматически, но путь к своим деньгам начинается здесь.</td>
+          </tr>
+      </tbody>
+    </table>
+
+    <div class="gift__cta">
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_gift">Хочу научиться</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. СОМНЕНИЯ ============ -->
+<section class="section section--tint" data-section="fears" id="fears">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Честно о сомнениях</p>
+        <h2>Что тебя может останавливать</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="compare"></div>
+    </div>
+
+    <div class="fears">
+      <article class="fear reveal">
+        <p class="fear__q">«Я не айтишник»</p>
+        <p>И не надо. Программировать не придётся: задачу нейросети ты ставишь обычными словами. Как делать это точно, покажем на занятиях.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Я не умею рисовать»</p>
+        <p>Рисует нейросеть. От тебя идея, герой и сюжет, а ещё умение объяснить, что именно тебе нужно.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Не разберусь с настройками»</p>
+        <p>Для этого есть техподдержка. Поможем зарегистрироваться, всё установить и настроить до первого занятия. Если что-то сломается по ходу, тоже разберёмся.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«Мне 12, а там будут те, кому 17»</p>
+        <p>Группы собираем по возрасту и уровню. Заниматься ты будешь с ровесниками, и в 12, и в 17.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«ИИ всё сделает сам. В чём тогда навык?»</p>
+        <p>Попробуй получить ровно тот кадр, который у тебя в голове. Навык в том, чтобы управлять нейросетью: держать одного героя во всех сценах, строить сюжет, собирать фильм.</p>
+      </article>
+      <article class="fear reveal">
+        <p class="fear__q">«А если не зайдёт?»</p>
+        <p>Курс короткий: 6 занятий, и на каждом готова видимая часть фильма. Если первое занятие не понравится, вернём всю сумму.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ФОРМАТ ============ -->
+<section class="section" data-section="format" id="format">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Формат</p>
+        <h2>Как всё устроено</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="format"></div>
+    </div>
+
+    <div class="two-col two-col--one">
+      <div class="pcard reveal">
+        <h3>На занятиях</h3>
+        <ul class="ticks">
+          <li>6 занятий по 60 минут, старт <span data-start-date>15 декабря</span>. Группа до 6 человек, собираем по возрасту и уровню. Расписание согласуем с каждой группой отдельно.</li>
+          <li>Занятия живые, с педагогом: можно задать вопрос, показать работу и сразу получить разбор</li>
+          <li>Техподдержка помогает с настройками до старта и во время курса</li>
+          <li>На последнем занятии премьера: ты показываешь свой фильм группе</li>
+        </ul>
+        <p class="pcard__note">Заодно прокачаешь то, что пригодится в любой работе: объяснять свою идею, спокойно принимать критику и договариваться с другими.</p>
+        <p class="pcard__note" id="scheduleLine" hidden></p>
+      </div>
+    </div>
+
+    <h3 class="path__title" id="program">Программа: 6 дней от идеи до премьеры</h3>
+    <ol class="plan plan--six">
+      <li class="lesson reveal">
+        <span class="lesson__n">День 1</span>
+        <h3>Идея и герой</h3>
+        <p class="lesson__label">Что у тебя в конце</p>
+        <p class="lesson__out">Паспорт героя и его изображение</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Креативность</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">День 2</span>
+        <h3>Сюжет и раскадровка</h3>
+        <p class="lesson__label">Что у тебя в конце</p>
+        <p class="lesson__out">Сюжет с выбранной концовкой и раскадровка из 4 сцен</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Сторителлинг</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">День 3</span>
+        <h3>Кадры</h3>
+        <p class="lesson__label">Что у тебя в конце</p>
+        <p class="lesson__out">4 сцены с одним и тем же героем</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Точные промпты</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">День 4</span>
+        <h3>Оживление</h3>
+        <p class="lesson__label">Что у тебя в конце</p>
+        <p class="lesson__out">Кадры превращаются в видеоклипы</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Промпты движения</p>
+      </li>
+      <li class="lesson reveal">
+        <span class="lesson__n">День 5</span>
+        <h3>Голос и звук</h3>
+        <p class="lesson__label">Что у тебя в конце</p>
+        <p class="lesson__out">Текст озвучки, запись голоса, подобранная музыка</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Речь</p>
+      </li>
+      <li class="lesson lesson--final reveal">
+        <span class="lesson__n">День 6</span>
+        <h3>Монтаж и премьера</h3>
+        <p class="lesson__label">Что у тебя в конце</p>
+        <p class="lesson__out">Готовый мультфильм в CapCut: клипы, голос, музыка, титры. Показ группе</p>
+        <p class="lesson__skill"><span>Навык в фокусе</span> Монтаж</p>
+      </li>
+    </ol>
+
+    <div class="cta-band reveal">
+      <p class="cta-band__text"><b>Не понравится первое занятие, вернём всю сумму</b><span data-urgency></span></p>
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_band">Занять место</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. КТО ВЕДЁТ ============ -->
+<!-- Портрет появится сам, когда в папке assets будет файл lilia-portrait.jpg -->
+<section class="section section--tint" data-section="author" id="author">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Кто ведёт</p>
+        <h2>Кто будет тебя учить</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="author"></div>
+    </div>
+    <p class="lead">Автор курса сама ведёт каждую группу.</p>
+
+    <div class="author reveal" data-media-flag="has-pic">
+      <div class="author__pic" data-media-box hidden>
+        <img class="author__photo" data-src="assets/lilia-portrait.jpg" alt="Лилия Пошивайлова, автор и педагог курса" width="480" height="480" hidden>
+      </div>
+      <div class="author__body">
+        <h3 class="author__name" data-author-name>Лилия Пошивайлова</h3>
+        <p class="author__role">Педагог, аспирант Курганского государственного университета, основатель образовательного центра «Перезагрузка»</p>
+        <div class="author__cols">
+          <div class="author__text">
+            <p>Курс вырос из моей научной работы о том, как искусственный интеллект помогает школьникам учиться.</p>
+            <p class="author__last">Все занятия веду я сама, от первой встречи до премьеры, и знаю каждого ученика по имени.</p>
+          </div>
+          <ul class="author__lines">
+            <li>9 лет руководит образовательным центром, созданным с нуля</li>
+            <li>Более 2000 учеников за это время</li>
+            <li>Победитель конкурса Фонда президентских грантов, 2019 год</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Короткий блок для родителей: подросток пересылает страницу, родитель читает эти строки. -->
+    <div class="pcard parents reveal" id="parents">
+      <h3>Коротко для родителей</h3>
+      <ul class="ticks">
+        <li>Живые онлайн-занятия с педагогом, группа до 6 человек одного возраста</li>
+        <li>Педагог видит всё, что создаёт каждый участник, и ведёт группу от первой до последней минуты</li>
+        <li>От семьи нужен только компьютер и стабильный интернет, с настройкой поможет техподдержка</li>
+        <li>Если первое занятие не понравится, вернём всю сумму. Оплата только после того, как мы ответим на ваши вопросы</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ (скрыт, пока в config пусто) ============ -->
+<section class="section" data-section="reviews" id="reviews" hidden>
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Истории</p>
+        <h2>Что говорят участники</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="reviews"></div>
+    </div>
+    <div class="reviews" id="reviewsList"></div>
+  </div>
+</section>
+
+<!-- ============ 9. ЦЕНА ============ -->
+<section class="section section--fir" data-section="price" id="price">
+  <div class="container">
+    <div class="price">
+      <div class="price__intro">
+        <p class="eyebrow"><b></b> Стоимость</p>
+        <h2>Цена до <span data-deadline-date>12 декабря</span></h2>
+        <p class="lead">Курс новый, а центр нет: «Перезагрузка» 9 лет учит школьников онлайн.</p>
+        <div class="bubble-slot" data-bubble="price"></div>
+        <div class="guarantee">
+          <span class="guarantee__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.600-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <p>Если первое занятие тебе не понравится, вернём всю сумму.</p>
+        </div>
+      </div>
+
+      <div class="price-card reveal">
+        <p class="price-card__price" data-price-wrap><span data-price-first>5000 ₽</span> <small>за весь курс</small></p>
+        <p class="price-card__next">Со второй группы курс будет стоить 8000 ₽. Взамен просим об одном: после курса честно рассказать, что понравилось и что нет.</p>
+
+        <ul class="ticks">
+          <li>6 живых занятий по 60 минут</li>
+          <li>Группа до 6 человек по возрасту и уровню</li>
+          <li>Все занятия ведёт автор курса</li>
+          <li>Свой мультфильм с твоим именем в титрах</li>
+          <li>Техподдержка: поможем всё настроить</li>
+          <li>Премьера в группе</li>
+        </ul>
+        <p class="price-card__after">Оплата после того, как мы ответим на вопросы, твои и родителей, и согласуем расписание.</p>
+
+        <div class="seats" id="seats" hidden>
+          <div class="seats__dots" id="seatsDots" aria-hidden="true"></div>
+          <p class="seats__text" id="seatsText"></p>
+        </div>
+
+        <p class="price-card__start" data-urgency="date"></p>
+
+        <div class="pay" id="payButtons"></div>
+        <a class="btn btn--primary btn--big" href="#signup" id="priceCta" data-goal="cta_price">Занять место в группе</a>
+        <button class="share" type="button" data-share data-goal="share">Скинуть родителям: скопировать описание курса</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. ЧАСТЫЕ ВОПРОСЫ ============ -->
+<section class="section" data-section="faq" id="faq">
+  <div class="container container--narrow">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Вопросы</p>
+        <h2>Частые вопросы</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details name="faq" open>
+        <summary>Когда старт и сколько длится курс?</summary>
+        <p>Курс стартует <span data-start-date>15 декабря</span>. В нём 6 занятий по 60 минут. Дни и время согласуем с каждой группой отдельно, чтобы всем было удобно.</p>
+      </details>
+      <details name="faq">
+        <summary>Что нужно для занятий?</summary>
+        <p>Компьютер и стабильный интернет. Ничего покупать и устанавливать заранее не нужно: перед первым занятием пришлём короткую инструкцию, а техподдержка поможет всё настроить.</p>
+      </details>
+      <details name="faq">
+        <summary>У меня нет опыта с нейросетями. Справлюсь?</summary>
+        <p>Да. Курс рассчитан на тех, кто начинает с нуля, программировать не нужно. Первое занятие начинается с придумывания героя, а не с техники.</p>
+      </details>
+      <details name="faq">
+        <summary>Мне 12. Или мне 17. Это для меня?</summary>
+        <p>Да. Группы собираем по возрасту и уровню, поэтому заниматься ты будешь с ровесниками. Задания одни и те же, а сложность идеи ты выбираешь под себя.</p>
+      </details>
+      <details name="faq">
+        <summary>Я правда смогу на этом зарабатывать?</summary>
+        <p>Курс даёт навык и первую готовую работу. Этого хватит, чтобы сделать ролик в подарок и начать собирать портфолио. Чтобы брать заказы, нужна практика: чем больше работ ты сделаешь после курса, тем ближе первые деньги. Гарантий заработка мы не даём, и никто честный их не даст.</p>
+      </details>
+      <details name="faq">
+        <summary>А если мне не понравится?</summary>
+        <p>Если первое занятие не понравится, вернём всю сумму.</p>
+      </details>
+      <details name="faq">
+        <summary>Как записаться и кто платит?</summary>
+        <p>Оставь заявку. Лилия лично ответит, расскажет о курсе и согласует расписание. Оплачивают курс родители, поэтому покажи им эту страницу: внизу блока с ценой есть кнопка, которая копирует короткое описание курса.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. ЗАЯВКА И КОНТАКТЫ ============ -->
+<section class="section section--tint" data-section="signup" id="signup">
+  <div class="container container--narrow">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow"><b></b> Заявка</p>
+        <h2>Занять место в первой группе</h2>
+      </div>
+      <div class="bubble-slot" data-bubble="signup"></div>
+    </div>
+    <p class="lead">Оставь контакт, и мы ответим лично: расскажем про расписание и ответим на вопросы. Это не оплата и ни к чему не обязывает. Если тебе меньше 14, заявку оставляет родитель.</p>
+
+    <ul class="assure">
+      <li>Заявка не оплата</li>
+      <li>Не понравится первое занятие, вернём всю сумму</li>
+      <li data-urgency></li>
+    </ul>
+
+    <div class="contacts" id="contacts" hidden>
+      <p class="contacts__title">Быстрее всего написать нам напрямую:</p>
+      <div class="contacts__buttons">
+        <a class="btn btn--ghost" id="waLink" href="#" target="_blank" rel="noopener" data-goal="contact_whatsapp" hidden>Написать в WhatsApp</a>
+        <a class="btn btn--ghost" id="tgLink" href="#" target="_blank" rel="noopener" data-goal="contact_telegram" hidden>Написать в Telegram</a>
+        <a class="btn btn--ghost" id="maxLink" href="#" target="_blank" rel="noopener" data-goal="contact_max" hidden>Написать в Max</a>
+      </div>
+      <p class="contacts__or">или оставь заявку, напишем сами</p>
+    </div>
+
+    <form class="form" id="leadForm" novalidate>
+      <label class="field">
+        <span>Твоё имя</span>
+        <input type="text" name="parent" autocomplete="given-name" required maxlength="80">
+      </label>
+      <label class="field">
+        <span>Телефон или ник в Telegram</span>
+        <input type="text" name="contact" autocomplete="tel" required maxlength="120" placeholder="+7 900 000-00-00 или @ник">
+      </label>
+
+      <fieldset class="fieldset field--wide">
+        <legend>Сколько тебе лет?</legend>
+        <div class="picks">
+          <label class="pick"><input type="radio" name="age" value="12"><span>12</span></label>
+          <label class="pick"><input type="radio" name="age" value="13"><span>13</span></label>
+          <label class="pick"><input type="radio" name="age" value="14"><span>14</span></label>
+          <label class="pick"><input type="radio" name="age" value="15"><span>15</span></label>
+          <label class="pick"><input type="radio" name="age" value="16"><span>16</span></label>
+          <label class="pick"><input type="radio" name="age" value="17"><span>17</span></label>
+          <label class="pick"><input type="radio" name="age" value="я родитель"><span>я родитель</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset field--wide">
+        <legend>Где удобнее получить ответ?</legend>
+        <div class="picks">
+          <label class="pick"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
+          <label class="pick"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
+          <label class="pick"><input type="radio" name="channel" value="Max"><span>Max</span></label>
+          <label class="pick"><input type="radio" name="channel" value="звонок"><span>Позвоните мне</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field field--wide">
+        <span>Вопрос <em>(необязательно)</em></span>
+        <textarea name="question" rows="3" maxlength="600"></textarea>
+      </label>
+
+      <div class="form__submit field--wide">
+        <button class="btn btn--primary btn--big" type="submit">Занять место</button>
+        <p class="form__hint">Платить сейчас не нужно. Лилия лично ответит, расскажет о курсе и согласует расписание.</p>
+      </div>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      <p class="form__consent" id="consent"></p>
+    </form>
+
+    <div class="done" id="leadDone" tabindex="-1" hidden></div>
+  </div>
+</section>
+
+
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="footer">
+  <div class="container footer__row">
+    <div class="brand">
+      <img src="img/logo.png" alt="" width="36" height="36" loading="lazy">
+      <span class="brand__text"><b data-course-name>Курс ИИ-мультфильмов</b>проект образовательного центра «Перезагрузка»</span>
+    </div>
+    <p class="footer__legal" id="legalLine" hidden></p>
+    <p class="footer__links" id="legalLinks" hidden></p>
+  </div>
+</footer>
+
+<!-- Закреплённая кнопка на телефоне -->
+<div class="sticky-cta" id="stickyCta" hidden>
+  <a class="btn btn--primary" href="#signup" data-goal="cta_sticky">Занять место<span data-price-wrap> · <span data-price-first></span></span></a>
+  <p class="sticky-cta__note">Заявка не оплата. Первое занятие без риска</p>
+</div>
+
+<!-- Окно видеокружка -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Видео автора" hidden>
+  <div class="vmodal__box">
+    <button class="vmodal__close" id="vmodalClose" type="button" aria-label="Закрыть видео">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+    </button>
+    <video id="vmodalVideo" playsinline controls preload="none"></video>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

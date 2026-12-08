@@ -1,0 +1,189 @@
+/* ==========================================================
+   Подростковая айдентика (12-17 лет). Подключается после neon.css
+   и только перекрашивает его: почти чёрный фон, кислотный лайм
+   как главный акцент, фиолетовый и циан как вторые цвета.
+   Вернуть исходную неоновую тему: убрать строку с teen.css из index.html.
+   ========================================================== */
+
+:root {
+  --bg: #07070d;
+  --bg-2: #0e0e18;
+  --lime: #c6ff3d;
+  --cyan: #38e8ff;
+  --violet: #7b5cff;
+  --pink: #ff4d8d;
+  --card: #0f0f1a;
+  --ink: #f2f3f7;
+  --ink-soft: #a3a7bd;
+  --grad: linear-gradient(110deg, var(--lime), var(--cyan) 48%, var(--violet));
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 18px;
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 88% -8%, rgba(123, 92, 255, 0.28), transparent 62%),
+    radial-gradient(700px 520px at -12% 22%, rgba(198, 255, 61, 0.09), transparent 62%),
+    radial-gradient(800px 600px at 108% 64%, rgba(56, 232, 255, 0.1), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+}
+/* Тонкая техническая сетка вместо звёзд */
+body::before {
+  opacity: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 100% 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 100%;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000, transparent 78%); mask-image: radial-gradient(ellipse at 50% 30%, #000, transparent 78%);
+}
+::selection { background: var(--lime); color: #07070d; }
+:focus-visible { outline-color: var(--lime); }
+
+h1 { text-shadow: none; letter-spacing: -0.035em; }
+h2 { text-shadow: none; }
+mark, .js mark { filter: none; }
+
+/* Подписи разделов: моноширинный шрифт, как в интерфейсе редактора */
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--lime); }
+.eyebrow b { font-family: var(--mono); color: #07070d; background: var(--lime); border-radius: 6px; box-shadow: none; }
+.section--fir .eyebrow { color: var(--lime); }
+.helper__for, .lesson__label, .lesson__skill span, .reel__label, .lesson__n { font-family: var(--mono); }
+
+/* Шапка */
+.header { background: rgba(7, 7, 13, 0.78); }
+.header.is-stuck { border-bottom-color: rgba(255, 255, 255, 0.1); }
+.header__nav a:hover { text-shadow: none; color: var(--lime); }
+.brand img { filter: none; }
+.progress i { background: var(--lime); box-shadow: 0 0 12px rgba(198, 255, 61, 0.7); }
+
+/* Кнопки: главная залита лаймом, текст тёмный */
+.btn { border-radius: 12px; border-color: rgba(255, 255, 255, 0.22); }
+.btn:hover { border-color: var(--lime); background: rgba(198, 255, 61, 0.08); box-shadow: 0 0 26px -8px rgba(198, 255, 61, 0.7); }
+.btn--primary, .btn--small, .btn--primary:hover, .btn--small:hover {
+  color: #07070d; background: var(--lime); text-shadow: none; font-weight: 700;
+  box-shadow: 0 10px 34px -10px rgba(198, 255, 61, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+}
+.btn--primary:hover, .btn--small:hover { background: #d8ff75; box-shadow: 0 14px 44px -8px rgba(198, 255, 61, 0.95); }
+@keyframes cta-glow { 50% { box-shadow: 0 10px 54px -6px rgba(198, 255, 61, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.3) inset; } }
+
+/* Первый экран */
+.hero::before {
+  background:
+    radial-gradient(620px 380px at 78% 30%, rgba(123, 92, 255, 0.38), transparent 68%),
+    radial-gradient(420px 300px at 18% 8%, rgba(198, 255, 61, 0.1), transparent 70%);
+}
+.hero::after {
+  background:
+    linear-gradient(rgba(198, 255, 61, 0.45) 1.5px, transparent 1.5px) 0 0 / 100% 44px,
+    linear-gradient(90deg, rgba(123, 92, 255, 0.55) 1.5px, transparent 1.5px) 0 0 / 64px 100%;
+  opacity: 0.45;
+}
+.hero__lead { margin: 18px 0 0; max-width: 560px; font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+.pill { border-radius: 10px; border-color: rgba(255, 255, 255, 0.2); box-shadow: none; }
+.pill--age { color: #07070d; background: var(--lime); box-shadow: 0 0 24px -6px rgba(198, 255, 61, 0.8); }
+.hero__price b { text-shadow: none; color: var(--lime); }
+.hero__facts li, .hero__grid--plain .hero__facts li {
+  color: var(--ink); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; box-shadow: none;
+  font-family: var(--mono); font-weight: 500;
+}
+.hero__facts li:nth-child(n) { background: rgba(255, 255, 255, 0.05); box-shadow: none; }
+.hero__facts li::before { content: "✓ "; color: var(--lime); }
+
+/* Куб: грани как кадры в монтажке */
+.holo__glow { background: radial-gradient(circle, rgba(123, 92, 255, 0.7), rgba(198, 255, 61, 0.14) 48%, transparent 70%); }
+.holo__cube i {
+  font-family: var(--mono); font-weight: 700; letter-spacing: -0.02em; border-radius: 10px; border-color: rgba(198, 255, 61, 0.9);
+  background: linear-gradient(135deg, rgba(198, 255, 61, 0.14), rgba(123, 92, 255, 0.34) 55%, rgba(56, 232, 255, 0.24));
+  box-shadow: inset 0 0 26px rgba(198, 255, 61, 0.22), 0 0 26px rgba(123, 92, 255, 0.55);
+}
+.holo__cube i:nth-child(2), .holo__cube i:nth-child(5) { border-color: rgba(123, 92, 255, 0.95); }
+.holo__cube i:nth-child(4) { border-color: rgba(56, 232, 255, 0.9); }
+.holo__ring { border-color: rgba(198, 255, 61, 0.7); box-shadow: 0 0 20px rgba(198, 255, 61, 0.4), inset 0 0 20px rgba(198, 255, 61, 0.15); }
+.holo__ring--b { border-color: rgba(123, 92, 255, 0.8); box-shadow: 0 0 20px rgba(123, 92, 255, 0.55), inset 0 0 20px rgba(123, 92, 255, 0.25); }
+.holo__ring::before { box-shadow: 0 0 14px 4px var(--lime); }
+.holo__ring--b::before { box-shadow: 0 0 14px 4px var(--violet); }
+
+/* Секции и карточки: спокойнее, без розового свечения */
+.section--tint { background: linear-gradient(180deg, rgba(123, 92, 255, 0.08), rgba(255, 255, 255, 0.015)); border-color: rgba(255, 255, 255, 0.08); }
+.section--fir {
+  border-color: rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(700px 420px at 12% 18%, rgba(123, 92, 255, 0.34), transparent 65%),
+    radial-gradient(700px 480px at 92% 84%, rgba(198, 255, 61, 0.12), transparent 65%),
+    linear-gradient(160deg, #12102b, #08080f);
+}
+.fear, .helper, .pcard, .step, .review, .film, .price-card, .form, .done, .faq details, .lesson {
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(140deg, rgba(198, 255, 61, 0.55), rgba(255, 255, 255, 0.08) 38%, rgba(123, 92, 255, 0.75)) border-box;
+  border-width: 1px;
+  box-shadow: 0 24px 60px -34px rgba(123, 92, 255, 0.8);
+}
+.price-card, .form, .done { --card: #0f0f1a; }
+@media (hover: hover) and (min-width: 900px) {
+  .js .fear.reveal.is-in:hover, .js .helper.reveal.is-in:hover, .js .pcard.reveal.is-in:hover {
+    transform: translateY(-6px); box-shadow: 0 34px 70px -30px rgba(123, 92, 255, 0.95), 0 0 0 1px rgba(198, 255, 61, 0.35);
+  }
+}
+.fear__q { color: var(--lime); text-shadow: none; font-size: 18px; }
+.helper__n { color: #07070d; background: var(--lime); border-radius: 12px; box-shadow: 0 0 24px -4px rgba(198, 255, 61, 0.8); font-family: var(--mono); }
+.helper__for { color: var(--cyan); }
+.thesis { filter: none; }
+.cta-band {
+  background: linear-gradient(120deg, rgba(198, 255, 61, 0.14), rgba(123, 92, 255, 0.42) 55%, rgba(56, 232, 255, 0.2));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 30px 70px -34px rgba(123, 92, 255, 0.9);
+}
+.pcard__note + .pcard__note { margin-top: 10px; }
+
+/* Маршрут: три шага со стрелками */
+.route .helper h3 + .helper__for { display: block; }
+.route .helper__for { margin: 0 0 8px; }
+.route__note { margin: 26px 0 0; max-width: 720px; padding: 14px 18px; border-left: 3px solid var(--lime); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, 0.04); color: var(--ink-soft); font-size: 15.5px; }
+@media (min-width: 900px) {
+  .route .helper:not(:last-child)::after {
+    content: "→"; position: absolute; right: -22px; top: 50%; z-index: 2; transform: translateY(-50%);
+    font: 700 22px/1 var(--mono); color: var(--lime);
+  }
+}
+
+/* Ленты роликов */
+.reel__label span { border-radius: 6px; background: var(--lime); box-shadow: none; }
+.reel__label--long span { color: #fff; background: var(--violet); box-shadow: none; }
+.clip { border-radius: 14px; border-width: 1px; background: linear-gradient(#0f0f1a, #0f0f1a) padding-box, linear-gradient(140deg, var(--lime), var(--violet) 60%, var(--cyan)) border-box; box-shadow: 0 18px 40px -24px rgba(123, 92, 255, 0.9); }
+.reel__row--right .clip { box-shadow: 0 18px 40px -24px rgba(198, 255, 61, 0.5); }
+.clip::before { background: linear-gradient(110deg, #101018 20%, #2a2360 40%, #6b8f1e 50%, #2a2360 60%, #101018 80%); background-size: 300% 100%; }
+/* Метку «ИИ» на карточках убрали: сейчас в лентах стоковые ролики. Вернуть: удалить строку ниже. */
+.clip::after { display: none; }
+@media (hover: hover) { .clip:hover { box-shadow: 0 0 44px -8px rgba(198, 255, 61, 0.8); } }
+
+/* Таблица сравнения */
+.gift tbody th, .gift td { background: rgba(15, 15, 26, 0.9); }
+.gift thead .gift__course { color: var(--lime); text-shadow: none; }
+.gift td.gift__course { background: linear-gradient(140deg, rgba(198, 255, 61, 0.13), rgba(123, 92, 255, 0.26)); box-shadow: inset 2px 0 0 var(--lime); }
+.gift__ico { width: 44px; height: 44px; fill: none; stroke: var(--lime); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(198, 255, 61, 0.45)); }
+@media (max-width: 799px) {
+  .gift td.gift__course { box-shadow: inset 0 2px 0 var(--lime); }
+  .gift__ico { width: 38px; height: 38px; margin-top: 0; }
+}
+
+/* Программа: 6 дней, по три в ряд */
+.lesson__n { color: #07070d; background: var(--lime); border-radius: 6px; box-shadow: none; }
+.lesson--final { --card: #1a1340; }
+.lesson--final .lesson__n { color: #fff; background: var(--violet); box-shadow: none; }
+.lesson__skill { color: var(--cyan); }
+@media (min-width: 900px) { .plan.plan--six { grid-template-columns: repeat(3, 1fr); } }
+
+/* Автор, родители, цена, форма */
+.author__photo, .author__mono { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 70px -10px rgba(123, 92, 255, 0.85); }
+.author__lines li { border-color: rgba(255, 255, 255, 0.12); }
+.author__lines li::before { color: var(--lime); text-shadow: none; }
+.parents { margin-top: 26px; }
+.parents h3 { margin-bottom: 14px; }
+.guarantee { background: rgba(7, 7, 13, 0.55); }
+.price-card__price { filter: none; }
+.share { text-decoration-color: var(--lime); }
+.field input:focus, .field textarea:focus { background: rgba(198, 255, 61, 0.05); border-color: var(--lime); box-shadow: 0 0 0 3px rgba(198, 255, 61, 0.2); }
+.pick span { border-radius: 10px; }
+.pick input:checked + span { background: var(--lime); box-shadow: 0 0 22px -6px rgba(198, 255, 61, 0.9); }
+.done__steps li::before, .step__n, .step:nth-child(n) .step__n { background: var(--lime); box-shadow: none; }
+.footer { background: #040408; }
+.sticky-cta { background: rgba(7, 7, 13, 0.92); }
