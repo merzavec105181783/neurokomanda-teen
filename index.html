@@ -9,6 +9,12 @@
   <meta property="og:title" content="Создай свой первый ИИ-мультфильм за 6 дней">
   <meta property="og:description" content="Онлайн-курс для подростков 12–17 лет. Живые занятия с педагогом, группа до 6 человек одного возраста.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://merzavec105181783.github.io/neurokomanda-teen/">
+  <meta property="og:image" content="https://merzavec105181783.github.io/neurokomanda-teen/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="video/clips/s1.jpg">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +54,7 @@
       <a href="#price">Цена</a>
     </nav>
     <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Выключить снег" title="Снег">❄</button>
-    <a class="btn btn--small" href="#signup" data-goal="cta_header">Занять место</a>
+    <a class="btn btn--small" href="#signup" data-goal="cta_header">Хочу в группу</a>
   </div>
 </header>
 
@@ -63,23 +69,21 @@
         <p class="pill pill--big pill--age">Тебе от 12 до 17</p>
       </div>
       <h1>Создай свой первый <mark>ИИ&#8209;мультфильм</mark> за&nbsp;6&nbsp;дней</h1>
-      <p class="hero__lead">Неважно, 12 тебе или 17. Нужен компьютер и желание учиться, остальному научим. С этого навыка начинаются твои собственные проекты и твой собственный заработок.</p>
+      <!-- Экран с роликами: первое, что видит подросток. Список роликов в js/main.js, HERO_CLIPS. -->
+      <div class="hscreen" id="heroScreen">
+        <video muted playsinline autoplay preload="metadata" poster="video/clips/s1.jpg" disablepictureinpicture></video>
+        <span class="hscreen__rec" aria-hidden="true">REC</span>
+        <span class="hscreen__cap">Такое научишься делать ты</span>
+      </div>
+
+      <p class="hero__lead">Придумаешь героя и сюжет. Нейросеть нарисует и оживит кадры, а ты озвучишь и смонтируешь. Через 6 занятий у тебя готовый ролик с твоим именем в титрах.</p>
 
       <div class="hero__cta">
-        <a class="btn btn--primary btn--big" href="#signup" id="heroCta" data-goal="cta_hero">Занять место</a>
-        <a class="btn btn--ghost btn--big" href="#films" data-goal="cta_films">Смотреть примеры</a>
+        <a class="btn btn--primary btn--big" href="#signup" id="heroCta" data-goal="cta_hero">Хочу в группу</a>
+        <button class="btn btn--ghost btn--big" type="button" data-share data-goal="share_hero">Скинуть родителям</button>
       </div>
-      <p class="hero__price"><span data-price-wrap><b data-price-first>5000 ₽</b> за весь курс: 6 занятий по 60 минут. </span>Заявка ещё не оплата: сначала ответим на вопросы, твои и родителей.</p>
-    </div>
-
-    <!-- 3D-объект: вращающийся куб на орбитах. Только украшение. -->
-    <div class="holo" aria-hidden="true">
-      <div class="holo__glow"></div>
-      <div class="holo__stage">
-        <div class="holo__ring"></div>
-        <div class="holo__ring holo__ring--b"></div>
-        <div class="holo__cube"><i>AI</i><i>▶</i><i>REC</i><i>06</i><i>4K</i><i>◎</i></div>
-      </div>
+      <p class="hero__urgency" data-urgency></p>
+      <p class="hero__price"><span data-price-wrap><b data-price-first>5000 ₽</b> за весь курс: 6 занятий по 60 минут. </span>Заявка ещё не оплата. Платят родители: кнопка «Скинуть родителям» отправит им описание курса.</p>
     </div>
 
     <div class="hero__extras">
@@ -104,11 +108,11 @@
   <div class="container">
     <div class="sec-head">
       <div>
-        <p class="eyebrow"><b></b> Ориентир</p>
-        <h2>Картинка такого уровня это <mark>твоя цель</mark></h2>
+        <p class="eyebrow"><b></b> Примеры</p>
+        <h2>Вот такие мультики научишься делать <mark>ты</mark></h2>
       </div>
     </div>
-    <p class="lead">Неоновые города, роботы, драконы, космос. Нейросети уже рисуют такие сцены по текстовому описанию. На курсе ты придумаешь героя и сюжет, научишься описывать кадры и соберёшь из них свой мультфильм.</p>
+    <p class="lead">Неоновые города, роботы, драконы, космос. Нейросети уже рисуют такие сцены по текстовому описанию. На курсе ты научишься описывать кадры так, чтобы получалось то, что у тебя в голове.</p>
     <p class="reel__label">Короткие сцены <span>3-5 секунд</span></p>
   </div>
   <div class="reel__row reel__row--right" id="reelShort"></div>
@@ -119,7 +123,7 @@
   <div class="container">
     <!-- Ролики в лентах взяты с открытого видеостока Pexels (лицензия Pexels, коммерческое использование разрешено; список в video/clips/ИСТОЧНИКИ.txt). Когда появятся ролики, сделанные нейросетью,
          и работы учеников, замените файлы в video/clips и верните формулировку «Создано нейросетью». -->
-    <p class="reel__note">Ролики в лентах взяты с открытого видеостока как ориентир по настроению и уровню картинки. Работы учеников появятся здесь после первой группы.</p>
+    <p class="reel__note">Мультфильмы первой группы появятся здесь после премьеры. Твой может быть среди них.</p>
   </div>
 
   <div class="container" id="filmsWrap" hidden>
@@ -137,7 +141,7 @@
         <h2>Первый мультфильм это только <mark>старт</mark></h2>
       </div>
     </div>
-    <p class="lead">За 6 дней ты сделаешь одну работу от идеи до титров. Дальше с этим навыком можно идти намного дальше.</p>
+    <p class="lead">За 6 занятий ты сделаешь одну работу от идеи до титров. Не конспект и не сертификат, а готовый ролик, который можно показать друзьям и выложить в соцсети.</p>
 
     <div class="helpers route">
       <article class="helper reveal">
@@ -166,49 +170,16 @@
   </div>
 </section>
 
-<!-- ============ 4. ЗАЧЕМ ЭТО ТЕБЕ ============ -->
-<section class="section" data-section="why" id="why">
-  <div class="container">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow"><b></b> Зачем это тебе</p>
-        <h2>Почему учиться этому нужно <mark>сейчас</mark></h2>
-      </div>
-    </div>
-    <p class="lead">Нейросети уже рисуют клипы, заставки и рекламу. Людей, которые умеют ими управлять, пока мало, а среди твоих ровесников почти нет.</p>
-
-    <p class="thesis">Что это тебе даёт</p>
-
-    <div class="helpers">
-      <article class="helper reveal">
-        <span class="helper__n">1</span>
-        <h3>Самостоятельность</h3>
-        <p>Свои деньги на карманные расходы начинаются с навыка, за который готовы платить. Видео нужны блогерам, небольшим магазинам, школьным проектам. Курс это первый шаг в эту сторону.</p>
-      </article>
-      <article class="helper reveal">
-        <span class="helper__n">2</span>
-        <h3>Фора перед остальными</h3>
-        <p>Пока другие смотрят ролики, ты учишься их делать. Через пару лет умение работать с ИИ будут спрашивать везде. У тебя к этому времени уже будут опыт и готовые работы.</p>
-      </article>
-      <article class="helper reveal">
-        <span class="helper__n">3</span>
-        <h3>Результат, который видно</h3>
-        <p>Не конспект и не сертификат, а готовый мультфильм. Его можно показать друзьям, выложить в соцсети и положить в портфолио.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 5. СРАВНЕНИЕ: СМОТРЕТЬ ИЛИ СОЗДАВАТЬ ============ -->
 <section class="section" data-section="gift" id="gift">
   <div class="container">
     <div class="sec-head">
       <div>
         <p class="eyebrow"><b></b> Сравни</p>
-        <h2>На что уходит вечер и что от него остаётся</h2>
+        <h2>Ты смотришь ролики. А можешь их <mark>делать</mark></h2>
       </div>
     </div>
-    <p class="lead">Мы не против игр и ленты. Просто посмотри, что меняется, когда ты не только смотришь, но и создаёшь.</p>
+    <p class="lead">Мы не против игр и ленты. Просто посмотри, что меняется, когда ты ещё и создаёшь.</p>
 
     <table class="gift">
       <thead>
@@ -361,7 +332,7 @@
 
     <div class="cta-band reveal">
       <p class="cta-band__text"><b>Не понравится первое занятие, вернём всю сумму</b><span data-urgency></span></p>
-      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_band">Занять место</a>
+      <a class="btn btn--primary btn--big" href="#signup" data-goal="cta_band">Хочу в группу</a>
     </div>
   </div>
 </section>
@@ -409,6 +380,7 @@
         <li>От семьи нужен только компьютер и стабильный интернет, с настройкой поможет техподдержка</li>
         <li>Если первое занятие не понравится, вернём всю сумму. Оплата только после того, как мы ответим на ваши вопросы</li>
       </ul>
+      <button class="btn btn--ghost share-btn" type="button" data-share data-goal="share_parents">Скинуть это родителям</button>
     </div>
   </div>
 </section>
@@ -466,8 +438,9 @@
         <p class="price-card__start" data-urgency="date"></p>
 
         <div class="pay" id="payButtons"></div>
-        <a class="btn btn--primary btn--big" href="#signup" id="priceCta" data-goal="cta_price">Занять место в группе</a>
-        <button class="share" type="button" data-share data-goal="share">Скинуть родителям: скопировать описание курса</button>
+        <a class="btn btn--primary btn--big" href="#signup" id="priceCta" data-goal="cta_price">Хочу в группу</a>
+        <button class="btn btn--ghost btn--big share-btn" type="button" data-share data-goal="share">Скинуть родителям</button>
+        <p class="price-card__sharehint">Курс оплачивают родители. Кнопка отправит им короткое описание и ссылку.</p>
       </div>
     </div>
   </div>
@@ -492,24 +465,12 @@
         <p>Компьютер и стабильный интернет. Ничего покупать и устанавливать заранее не нужно: перед первым занятием пришлём короткую инструкцию, а техподдержка поможет всё настроить.</p>
       </details>
       <details name="faq">
-        <summary>У меня нет опыта с нейросетями. Справлюсь?</summary>
-        <p>Да. Курс рассчитан на тех, кто начинает с нуля, программировать не нужно. Первое занятие начинается с придумывания героя, а не с техники.</p>
-      </details>
-      <details name="faq">
-        <summary>Мне 12. Или мне 17. Это для меня?</summary>
-        <p>Да. Группы собираем по возрасту и уровню, поэтому заниматься ты будешь с ровесниками. Задания одни и те же, а сложность идеи ты выбираешь под себя.</p>
-      </details>
-      <details name="faq">
         <summary>Я правда смогу на этом зарабатывать?</summary>
         <p>Курс даёт навык и первую готовую работу. Этого хватит, чтобы сделать ролик в подарок и начать собирать портфолио. Чтобы брать заказы, нужна практика: чем больше работ ты сделаешь после курса, тем ближе первые деньги. Гарантий заработка мы не даём, и никто честный их не даст.</p>
       </details>
       <details name="faq">
-        <summary>А если мне не понравится?</summary>
-        <p>Если первое занятие не понравится, вернём всю сумму.</p>
-      </details>
-      <details name="faq">
         <summary>Как записаться и кто платит?</summary>
-        <p>Оставь заявку. Лилия лично ответит, расскажет о курсе и согласует расписание. Оплачивают курс родители, поэтому покажи им эту страницу: внизу блока с ценой есть кнопка, которая копирует короткое описание курса.</p>
+        <p>Оставь заявку. Лилия лично ответит, расскажет о курсе и согласует расписание. Оплачивают курс родители, поэтому покажи им эту страницу: кнопка «Скинуть родителям» отправит им короткое описание и ссылку.</p>
       </details>
     </div>
   </div>
@@ -521,11 +482,11 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow"><b></b> Заявка</p>
-        <h2>Занять место в первой группе</h2>
+        <h2>Займи место в первой группе</h2>
       </div>
       <div class="bubble-slot" data-bubble="signup"></div>
     </div>
-    <p class="lead">Оставь контакт, и мы ответим лично: расскажем про расписание и ответим на вопросы. Это не оплата и ни к чему не обязывает. Если тебе меньше 14, заявку оставляет родитель.</p>
+    <p class="lead">Три поля, меньше минуты. Лилия ответит лично и расскажет про расписание. Это не оплата и ни к чему не обязывает.</p>
 
     <ul class="assure">
       <li>Заявка не оплата</li>
@@ -544,15 +505,6 @@
     </div>
 
     <form class="form" id="leadForm" novalidate>
-      <label class="field">
-        <span>Твоё имя</span>
-        <input type="text" name="parent" autocomplete="given-name" required maxlength="80">
-      </label>
-      <label class="field">
-        <span>Телефон или ник в Telegram</span>
-        <input type="text" name="contact" autocomplete="tel" required maxlength="120" placeholder="+7 900 000-00-00 или @ник">
-      </label>
-
       <fieldset class="fieldset field--wide">
         <legend>Сколько тебе лет?</legend>
         <div class="picks">
@@ -564,25 +516,43 @@
           <label class="pick"><input type="radio" name="age" value="17"><span>17</span></label>
           <label class="pick"><input type="radio" name="age" value="я родитель"><span>я родитель</span></label>
         </div>
+        <!-- Младше 14 заявку оставляет родитель: подсказка и кнопка появляются сами, когда выбрано 12 или 13. -->
+        <div class="young" id="youngNote" hidden>
+          <p>Тебе меньше 14, поэтому заявку оставляет мама или папа. Это быстро: скинь им описание курса, а они заполнят эту форму.</p>
+          <button class="btn btn--primary" type="button" data-share data-goal="share_young">Скинуть родителям</button>
+        </div>
       </fieldset>
 
+      <label class="field">
+        <span id="nameLabel">Твоё имя</span>
+        <input type="text" name="parent" autocomplete="given-name" required maxlength="80">
+      </label>
+      <label class="field">
+        <span id="contactLabel">Телефон или ник в Telegram</span>
+        <input type="text" name="contact" autocomplete="tel" required maxlength="120" placeholder="+7 900 000-00-00 или @ник">
+      </label>
+
       <fieldset class="fieldset field--wide">
-        <legend>Где удобнее получить ответ?</legend>
+        <legend>Где удобнее получить ответ? <em>(необязательно)</em></legend>
         <div class="picks">
           <label class="pick"><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
           <label class="pick"><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
           <label class="pick"><input type="radio" name="channel" value="Max"><span>Max</span></label>
           <label class="pick"><input type="radio" name="channel" value="звонок"><span>Позвоните мне</span></label>
         </div>
+        <p class="form__calm">Сначала напишем сообщением. Позвоним, только если выберешь «Позвоните мне».</p>
       </fieldset>
 
-      <label class="field field--wide">
-        <span>Вопрос <em>(необязательно)</em></span>
-        <textarea name="question" rows="3" maxlength="600"></textarea>
-      </label>
+      <details class="more-q field--wide">
+        <summary>Есть вопрос? Напиши его сразу <em>(необязательно)</em></summary>
+        <label class="field">
+          <span class="visually-hidden">Вопрос</span>
+          <textarea name="question" rows="3" maxlength="600"></textarea>
+        </label>
+      </details>
 
       <div class="form__submit field--wide">
-        <button class="btn btn--primary btn--big" type="submit">Занять место</button>
+        <button class="btn btn--primary btn--big" type="submit">Хочу в группу</button>
         <p class="form__hint">Платить сейчас не нужно. Лилия лично ответит, расскажет о курсе и согласует расписание.</p>
       </div>
       <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
@@ -610,8 +580,11 @@
 
 <!-- Закреплённая кнопка на телефоне -->
 <div class="sticky-cta" id="stickyCta" hidden>
-  <a class="btn btn--primary" href="#signup" data-goal="cta_sticky">Занять место<span data-price-wrap> · <span data-price-first></span></span></a>
-  <p class="sticky-cta__note">Заявка не оплата. Первое занятие без риска</p>
+  <div class="sticky-cta__row">
+    <a class="btn btn--primary" href="#signup" data-goal="cta_sticky">Хочу в группу</a>
+    <button class="btn btn--ghost" type="button" data-share data-share-quiet data-goal="share_sticky">Скинуть родителям</button>
+  </div>
+  <p class="sticky-cta__note" data-urgency-short>Заявка не оплата. Первое занятие без риска</p>
 </div>
 
 <!-- Окно видеокружка -->

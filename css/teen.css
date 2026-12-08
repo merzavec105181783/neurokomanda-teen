@@ -187,3 +187,92 @@ mark, .js mark { filter: none; }
 .done__steps li::before, .step__n, .step:nth-child(n) .step__n { background: var(--lime); box-shadow: none; }
 .footer { background: #040408; }
 .sticky-cta { background: rgba(7, 7, 13, 0.92); }
+
+/* ==========================================================
+   Конверсия: экран с роликом на первом экране, короткая форма,
+   кнопка «Скинуть родителям», компактная программа на телефоне.
+   ========================================================== */
+
+/* Экран с роликом вместо куба: продукт видно в первую же секунду */
+.hscreen {
+  position: relative; margin: 18px 0 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px;
+  border: 1px solid transparent;
+  background: linear-gradient(#0f0f1a, #0f0f1a) padding-box, linear-gradient(140deg, var(--lime), var(--violet) 60%, var(--cyan)) border-box;
+  box-shadow: 0 24px 60px -24px rgba(123, 92, 255, 0.95), 0 0 44px -14px rgba(198, 255, 61, 0.55);
+}
+.hscreen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hscreen__rec, .hscreen__cap {
+  position: absolute; z-index: 1; padding: 3px 9px; border-radius: 6px; font: 700 11px/1.5 var(--mono); letter-spacing: 0.06em;
+  color: #fff; background: rgba(7, 7, 13, 0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hscreen__rec { left: 10px; top: 10px; }
+.hscreen__rec::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #ff3b4e; animation: rec-blink 1.4s steps(2) infinite; }
+.hscreen__cap { right: 10px; bottom: 10px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+@keyframes rec-blink { 50% { opacity: 0.25; } }
+.hero__lead { margin-top: 16px; }
+.hero__urgency { margin: 14px 0 0; font: 500 13.5px/1.45 var(--mono); color: var(--lime); }
+.hero__urgency:empty { display: none; }
+.hero__price { margin-top: 8px; }
+.hero__cta .btn { cursor: pointer; }
+.hero__cta + .share-note { margin-top: 10px; text-align: left; }
+
+@media (max-width: 899px) {
+  /* Первый экран телефона: заголовок, ролик и кнопка помещаются без прокрутки */
+  .hero { padding-top: 14px; padding-bottom: 56px; }
+  .hero__tags { gap: 8px; margin-bottom: 12px; }
+  .pill--big { font-size: 13.5px; padding: 6px 12px 6px 10px; }
+  .hero h1 { font-size: clamp(27px, 8vw, 34px); line-height: 1.08; }
+  .hscreen { margin-top: 14px; }
+  .hero__lead { font-size: 16px; line-height: 1.45; margin-top: 14px; }
+  .hero__cta { margin-top: 16px; gap: 10px; }
+  .hero__grid--plain .hero__extras { margin-top: 26px; }
+}
+@media (min-width: 900px) {
+  .hero__grid--plain { grid-template-areas: "text" "extras"; grid-template-columns: 1fr; }
+  .hero__grid--plain .hero__text { position: relative; padding-right: 44%; min-height: 380px; }
+  .hero__grid--plain h1 { font-size: clamp(34px, 4.2vw, 50px); }
+  .hscreen { position: absolute; right: 0; top: 50%; width: 40%; margin: 0; transform: translateY(-50%) perspective(1100px) rotateY(-9deg) rotateX(3deg); border-radius: 22px; }
+}
+
+/* «Скинуть родителям» как полноценная кнопка */
+.share-btn { width: 100%; margin-top: 4px; cursor: pointer; }
+.parents .share-btn { width: auto; margin-top: 18px; }
+.price-card__sharehint { margin: 0; font-size: 13.5px; text-align: center; color: var(--ink-soft); }
+
+/* Закреплённая панель: заявка и «родителям» рядом */
+.sticky-cta__row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
+.sticky-cta .btn { min-height: 48px; padding-left: 10px; padding-right: 10px; font-size: 15px; cursor: pointer; }
+.sticky-cta .btn--ghost { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.sticky-cta__note { color: var(--lime); font-family: var(--mono); font-weight: 500; font-size: 11.5px; }
+/* Клавиатура открыта или форма на экране: панель не перекрывает поля */
+body.is-typing .sticky-cta { transform: translateY(110%); }
+
+/* Форма: подсказки */
+.young { margin-top: 12px; padding: 14px 16px; border-left: 3px solid var(--lime); border-radius: 0 12px 12px 0; background: rgba(198, 255, 61, 0.07); }
+.young p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+.young .btn { cursor: pointer; }
+.form__calm { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-soft); }
+.more-q summary { color: var(--ink); text-decoration-color: var(--lime); }
+.more-q summary::before { color: var(--lime); }
+.more-q textarea { width: 100%; }
+
+@media (max-width: 599px) {
+  /* Программа: шесть дней помещаются в полтора экрана вместо трёх с половиной */
+  .plan { gap: 10px; margin-top: 18px; }
+  .lesson { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; padding: 14px 16px; }
+  .lesson__n { grid-row: 1; grid-column: 1; align-self: center; }
+  .lesson h3 { grid-row: 1; grid-column: 2; font-size: 17px; }
+  .lesson__label { display: none; }
+  .lesson__out { grid-column: 1 / -1; font-size: 15px; color: var(--ink-soft); }
+  .lesson__skill { grid-column: 1 / -1; margin: 0; padding-top: 2px; font-size: 13.5px; }
+  .lesson__skill span { display: inline; margin: 0 6px 0 0; }
+
+  /* Сравнение: на телефоне остаётся «как обычно» и «что меняет курс» */
+  .gift td:nth-child(2) { display: none; }
+  .gift tbody tr { margin-top: 12px; }
+  .gift tbody th::before { display: none; }
+
+  .section { padding-top: 52px; padding-bottom: 52px; }
+  /* Снег не лежит поверх текста на маленьком экране */
+  .snow { opacity: 0.55; }
+}

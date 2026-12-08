@@ -19,6 +19,9 @@ var CLIPS = {
   long: ["l1", "l2", "l3", "l4", "l5", "l6"]
 };
 
+// Ролики на экране первого блока: играют по очереди, без звука.
+var HERO_CLIPS = ["s1", "s4", "s7", "s8", "s2", "s6"];
+
 var FILMS = [
   { file: "video/film-1.mp4", poster: "video/poster-1.jpg", title: "", author: "", about: "" },
   { file: "video/film-2.mp4", poster: "video/poster-2.jpg", title: "", author: "", about: "" },
@@ -123,6 +126,9 @@ var FILMS = [
   }
   function fillUrgency() {
     $$('[data-urgency]').forEach(function (n) { n.textContent = urgencyText(n.getAttribute('data-urgency')); });
+    // Закреплённая панель на телефоне: дата старта вместо общей фразы, пока старт впереди.
+    var short = urgencyText('date');
+    if (short) $$('[data-urgency-short]').forEach(function (n) { n.textContent = short + '. Заявка не оплата'; });
   }
 
   /* ---------- «Переслать папе или себе» ---------- */
@@ -137,8 +143,20 @@ var FILMS = [
       + (url ? ' ' + url : '');
   }
   function bindShare(btn) {
-    btn.addEventListener('click', function () {
+    var quiet = btn.hasAttribute('data-share-quiet');      // в закреплённой панели подпись под кнопкой не помещается
+    var label = btn.textContent;
+
+    function copy() {
       var text = shareText();
+      if (quiet) {
+        try {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Скопировано';
+            setTimeout(function () { btn.textContent = label; }, 2200);
+          }, function () {});
+        } catch (e) { /* без буфера обмена в панели ничего не показываем */ }
+        return;
+      }
       var note = btn.nextElementSibling;
       if (!note || !note.classList.contains('share-note')) {
         note = el('p', 'share-note'); note.setAttribute('role', 'status');
@@ -154,6 +172,17 @@ var FILMS = [
           note.textContent = 'Описание курса скопировано. Вставь его в чат с родителями или в «Избранное».';
         }, fallback);
       } catch (e) { fallback(); }
+    }
+
+    btn.addEventListener('click', function () {
+      // На телефоне открывается системное «Поделиться»: сразу выбираешь чат с мамой или папой.
+      if (navigator.share) {
+        navigator.share({ text: shareText() }).then(function () { track('share_done'); }, function (err) {
+          if (!err || err.name !== 'AbortError') copy();
+        });
+        return;
+      }
+      copy();
     });
   }
 
@@ -187,7 +216,12 @@ var FILMS = [
     $$('[data-price-wrap]').forEach(function (n) { show(n, !!first); });      // цены нет: место под неё не показываем
 
     var deadline = parseDate(C.discountDeadline);
-    if (deadline) $$('[data-deadline-date]').forEach(function (n) { n.textContent = dayMonth(deadline); });
+    var now0 = new Date(); now0.setHours(0, 0, 0, 0);
+    $$('[data-deadline-date]').forEach(function (n) {
+      // Срок прошёл или не задан: заголовок не должен показывать вчерашнюю дату.
+      if (deadline && deadline >= now0) n.textContent = dayMonth(deadline);
+      else if (n.parentNode) n.parentNode.textContent = 'Цена первой группы';
+    });
 
     var sched = clean(C.scheduleText), tz = clean(C.timezoneLabel);
     var line = $('#scheduleLine');
@@ -267,22 +301,47 @@ var FILMS = [
         var v = doc.createElement('video');
         v.muted = true; v.loop = true; v.preload = 'none';
         v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', '');
-        v.src = 'video/clips/' + name + '.mp4';
+        // Обложка видна сразу: карточка не чёрная, даже если телефон не запускает видео сам (режим экономии).
+        var poster = new Image();
+        poster.onload = function () { v.poster = poster.src; card.classList.add('is-ready'); };
+        poster.src = 'video/clips/' + name + '.jpg';
+        v.setAttribute('data-src', 'video/clips/' + name + '.mp4');
         v.addEventListener('playing', function () { card.classList.add('is-ready'); });
         card.appendChild(v);
         track.appendChild(card);
       });
       row.appendChild(track);
-      // Ролики играют, только пока лента на экране.
-      function run(on) {
-        [].forEach.call(row.querySelectorAll('video'), function (v) {
-          if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-          else v.pause();
-        });
+      // Играет только та карточка, которая сейчас на экране: телефон не тянет все ролики разом.
+      function run(v, on) {
+        if (on) {
+          if (!v.src) v.src = v.getAttribute('data-src');
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else v.pause();
       }
-      if (canWatch) new IntersectionObserver(function (e) { run(e[0].isIntersecting); }, { rootMargin: '200px' }).observe(row);
-      else run(true);
+      var vids = [].slice.call(row.querySelectorAll('video'));
+      if (canWatch) {
+        var io = new IntersectionObserver(function (en) { en.forEach(function (e) { run(e.target, e.isIntersecting); }); }, { rootMargin: '0px 80px' });
+        vids.forEach(function (v) { io.observe(v); });
+      } else vids.forEach(function (v) { run(v, true); });
     });
+  }
+
+  /* ---------- Экран первого блока: ролики по очереди ---------- */
+  function initHeroScreen() {
+    var box = $('#heroScreen'), list = (typeof HERO_CLIPS !== 'undefined' && HERO_CLIPS.length) ? HERO_CLIPS : [];
+    var v = box && box.querySelector('video');
+    if (!v || !list.length) { show(box, false); return; }
+    var i = 0, onScreen = true;
+    function load() { v.poster = 'video/clips/' + list[i] + '.jpg'; v.src = 'video/clips/' + list[i] + '.mp4'; play(); }
+    function play() { if (!onScreen) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.muted = true;
+    v.addEventListener('ended', function () { i = (i + 1) % list.length; load(); });
+    v.addEventListener('error', function () { if (list.length > 1 && i < list.length - 1) { i++; load(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      onScreen = e[0].isIntersecting;
+      if (onScreen) play(); else v.pause();
+    }).observe(box);
+    load();
   }
 
   function fillFilms() {
@@ -479,6 +538,18 @@ var FILMS = [
       try { localStorage.setItem('nk-teen-lead', JSON.stringify({ parent: f.parent.value, contact: f.contact.value })); } catch (e) { /* не критично */ }
     });
 
+    // Возраст меняет форму: до 14 лет заявку оставляет родитель, родителю обращение на «вы».
+    var young = $('#youngNote'), nameLabel = $('#nameLabel'), contactLabel = $('#contactLabel');
+    $$('#leadForm input[name="age"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var isYoung = r.value === '12' || r.value === '13', isParent = r.value === 'я родитель';
+        show(young, isYoung);
+        nameLabel.textContent = isParent ? 'Ваше имя' : (isYoung ? 'Имя мамы или папы' : 'Твоё имя');
+        contactLabel.textContent = isParent ? 'Ваш телефон или ник в Telegram' : (isYoung ? 'Телефон или ник мамы или папы' : 'Телефон или ник в Telegram');
+        if (isYoung) track('form_young');
+      });
+    });
+
     function say(text, isError) {
       status.textContent = text;
       status.classList.toggle('is-error', !!isError);
@@ -577,7 +648,8 @@ var FILMS = [
       }
       if (links.length) { say('', false); finish('messenger', name, text, links); return; }
 
-      say('Форма пока не подключена: заполните в config.js leadEndpoint или контакты (telegramLink, phone, maxLink).', true);
+      // Приём заявок не настроен (config.js: leadEndpoint или контакты). Посетителю техническую ошибку не показываем.
+      say('Заявка не отправилась: приём заявок сейчас настраивается. Нажми «Скинуть родителям», чтобы не потерять курс, и загляни чуть позже.', true);
       console.warn('Форма: в config.js нет ни leadEndpoint, ни контактов');
     });
   }
@@ -804,6 +876,7 @@ var FILMS = [
   fillPayments();
   fillReviews();
   fillReel();
+  initHeroScreen();
   fillFilms();
   fillMedia();
   fillContacts();
