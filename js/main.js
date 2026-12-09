@@ -15,8 +15,8 @@
 // short: короткие сцены (3-5 секунд), long: эпизоды (10-15 секунд).
 // Файлы лежат в папке video/clips. Нет файла: на его месте переливается пустая карточка.
 var CLIPS = {
-  short: ["g2", "s1", "g1", "s2", "g4", "s4", "g5", "s6", "g3", "s7", "g6", "s8"],
-  long: ["h1", "l1", "h2", "l4", "h4", "l2", "h3", "l6", "h5", "l3", "h6", "l5"]
+  short: ["m1", "g2", "m3", "m12", "s1", "m10", "m5", "m14", "m7", "g5", "m6", "m11", "s4", "m13", "m4", "g1", "m15", "m9", "m2", "m16"],
+  long: ["n1", "h1", "n6", "n2", "l1", "n4", "n5", "h4", "l4", "n3"]
 };
 
 // Ролики на экране первого блока: играют по очереди, без звука.
@@ -857,6 +857,24 @@ var FILMS = [
     }
   }
 
+  /* ---------- Куб на первом экране: на каждой грани свой ролик ---------- */
+  function initCube() {
+    var cube = $('#heroCube');
+    if (!cube) return;
+    var vids = [].slice.call(cube.querySelectorAll('video'));
+    if (!vids.length || reduceMotion) return;          // при «меньше движения» остаются кадры-заставки
+    vids.forEach(function (v) { v.muted = true; v.src = v.getAttribute('data-cube-src'); });
+    function run(on) {
+      cube.classList.toggle('is-paused', !on);
+      vids.forEach(function (v) {
+        if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { run(e[0].isIntersecting); }).observe(cube);
+    else run(true);
+  }
+
   /* ---------- Карточки-перевёртыши: «Куда ведёт», «Сравни», программа по дням ---------- */
   function initFlips() {
     var cards = $$('[data-flip]');
@@ -952,6 +970,7 @@ var FILMS = [
   fillReviews();
   fillReel();
   initHeroScreen();
+  initCube();
   initFlips();
   fillFilms();
   fillMedia();

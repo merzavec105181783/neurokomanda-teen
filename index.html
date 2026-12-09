@@ -14,7 +14,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="video/clips/g2.jpg">
+  <link rel="preload" as="image" href="video/clips/m1.jpg">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,11 +69,20 @@
         <p class="pill pill--big pill--age">Тебе от 12 до 17</p>
       </div>
       <h1>Создай свой первый <mark>ИИ&#8209;фильм</mark> за&nbsp;6&nbsp;дней</h1>
-      <!-- Экран с роликами: первое, что видит подросток. Список роликов в js/main.js, HERO_CLIPS. -->
-      <div class="hscreen" id="heroScreen">
-        <video muted playsinline autoplay preload="metadata" poster="video/clips/g2.jpg" disablepictureinpicture></video>
-        <span class="hscreen__rec" aria-hidden="true">REC</span>
-        <span class="hscreen__cap">Такое научишься делать ты</span>
+      <!-- Куб с роликами: на каждой грани свой стиль. Список граней прямо здесь, файлы в video/clips. -->
+      <div class="vcube" id="heroCube" aria-hidden="true">
+        <div class="vcube__glow"></div>
+        <div class="vcube__stage">
+          <div class="vcube__box">
+            <i><video muted loop playsinline disablepictureinpicture preload="none" poster="video/clips/m1.jpg" data-cube-src="video/clips/m1.mp4"></video></i>
+            <i><video muted loop playsinline disablepictureinpicture preload="none" poster="video/clips/m9.jpg" data-cube-src="video/clips/m9.mp4"></video></i>
+            <i><video muted loop playsinline disablepictureinpicture preload="none" poster="video/clips/m3.jpg" data-cube-src="video/clips/m3.mp4"></video></i>
+            <i><video muted loop playsinline disablepictureinpicture preload="none" poster="video/clips/g2.jpg" data-cube-src="video/clips/g2.mp4"></video></i>
+            <i><video muted loop playsinline disablepictureinpicture preload="none" poster="video/clips/m14.jpg" data-cube-src="video/clips/m14.mp4"></video></i>
+            <i><video muted loop playsinline disablepictureinpicture preload="none" poster="video/clips/m10.jpg" data-cube-src="video/clips/m10.mp4"></video></i>
+          </div>
+        </div>
+        <span class="vcube__cap">Такое научишься делать ты</span>
       </div>
 
       <p class="hero__lead">Придумаешь героя или героиню, стиль и сюжет. Нейросеть нарисует и оживит кадры, а ты озвучишь и смонтируешь. Через 6 занятий у тебя готовый анимационный ролик с твоим именем в титрах.</p>
@@ -112,7 +121,7 @@
         <h2>Такую анимацию научишься делать <mark>ты</mark></h2>
       </div>
     </div>
-    <p class="lead">Аниме-героини, сказочные миры, неоновые города, роботы, драконы. Нейросети уже рисуют такие сцены по текстовому описанию. Стиль и героя выбираешь ты, а на интенсиве научишься описывать кадры так, чтобы получалось то, что у тебя в голове.</p>
+    <p class="lead">Гонки и драконы, космос и фэнтези, 3D-персонажи, аниме, реализм. Нейросети уже рисуют такие сцены по текстовому описанию в любом стиле. Стиль и героя выбираешь ты, а на интенсиве научишься описывать кадры так, чтобы получалось то, что у тебя в голове.</p>
     <p class="reel__label">Короткие сцены <span>3-5 секунд</span></p>
   </div>
   <div class="reel__row reel__row--right" id="reelShort"></div>
@@ -147,7 +156,7 @@
       <article class="flip flip--path reveal" data-flip="path">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/g4.mp4" data-poster="video/clips/g4.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m9.mp4" data-poster="video/clips/m9.jpg" aria-hidden="true"></video>
             <span class="flip__n">1</span>
             <p class="flip__tag">На интенсиве</p>
             <h3>Создашь свой первый анимационный фильм</h3>
@@ -179,7 +188,7 @@
       <article class="flip flip--path reveal" data-flip="path">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/l2.mp4" data-poster="video/clips/l2.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m1.mp4" data-poster="video/clips/m1.jpg" aria-hidden="true"></video>
             <span class="flip__n">3</span>
             <p class="flip__tag">Дальше</p>
             <h3>Возьмёшься за работы сложнее</h3>
@@ -252,7 +261,7 @@
       <article class="flip flip--cmp reveal" data-flip="cmp">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/h2.mp4" data-poster="video/clips/h2.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m13.mp4" data-poster="video/clips/m13.jpg" aria-hidden="true"></video>
             <svg class="flip__ico" aria-hidden="true"><use href="#icGift"/></svg>
             <p class="flip__tag">Как обычно</p>
             <h3>Подарки друзьям и близким</h3>
@@ -270,7 +279,7 @@
       <article class="flip flip--cmp reveal" data-flip="cmp">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/g1.mp4" data-poster="video/clips/g1.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m7.mp4" data-poster="video/clips/m7.jpg" aria-hidden="true"></video>
             <svg class="flip__ico" aria-hidden="true"><use href="#icCoin"/></svg>
             <p class="flip__tag">Как обычно</p>
             <h3>Карманные деньги</h3>
@@ -365,7 +374,7 @@
       <article class="flip flip--day reveal" data-flip="day">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/g2.mp4" data-poster="video/clips/g2.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m15.mp4" data-poster="video/clips/m15.jpg" aria-hidden="true"></video>
             <span class="fx fx--idea" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="flip__day">День 1</span>
             <h3>Идея и герой</h3>
@@ -401,7 +410,7 @@
       <article class="flip flip--day reveal" data-flip="day">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/s6.mp4" data-poster="video/clips/s6.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m3.mp4" data-poster="video/clips/m3.jpg" aria-hidden="true"></video>
             <span class="fx fx--shot" aria-hidden="true"><i></i></span>
             <span class="flip__day">День 3</span>
             <h3>Кадры</h3>
@@ -419,7 +428,7 @@
       <article class="flip flip--day reveal" data-flip="day">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/h6.mp4" data-poster="video/clips/h6.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m10.mp4" data-poster="video/clips/m10.jpg" aria-hidden="true"></video>
             <span class="fx fx--move" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="flip__day">День 4</span>
             <h3>Оживление</h3>
@@ -437,7 +446,7 @@
       <article class="flip flip--day reveal" data-flip="day">
         <div class="flip__inner" role="button" tabindex="0" aria-pressed="false">
           <div class="flip__face flip__front">
-            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/g8.mp4" data-poster="video/clips/g8.jpg" aria-hidden="true"></video>
+            <video class="flip__bg" muted loop playsinline preload="none" disablepictureinpicture data-src="video/clips/m12.mp4" data-poster="video/clips/m12.jpg" aria-hidden="true"></video>
             <span class="fx fx--sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             <span class="flip__day">День 5</span>
             <h3>Голос и звук</h3>
