@@ -1,4 +1,4 @@
-/* Курс мультфильмов. Вся логика страницы. Данные берутся из config.js. */
+/* Студия анимации «За кадром». Вся логика страницы. Данные берутся из config.js. */
 
 /* =====================================================================
    МУЛЬТФИЛЬМЫ УЧЕНИКОВ: витрина на сайте.
@@ -15,12 +15,12 @@
 // short: короткие сцены (3-5 секунд), long: эпизоды (10-15 секунд).
 // Файлы лежат в папке video/clips. Нет файла: на его месте переливается пустая карточка.
 var CLIPS = {
-  short: ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
-  long: ["l1", "l2", "l3", "l4", "l5", "l6"]
+  short: ["g2", "s1", "g1", "s2", "g4", "s4", "g5", "s6", "g3", "s7", "g6", "s8"],
+  long: ["h1", "l1", "h2", "l4", "h4", "l2", "h3", "l6", "h5", "l3", "h6", "l5"]
 };
 
 // Ролики на экране первого блока: играют по очереди, без звука.
-var HERO_CLIPS = ["s1", "s4", "s7", "s8", "s2", "s6"];
+var HERO_CLIPS = ["g2", "s1", "g1", "s4", "g5", "s7", "g4", "s8"];
 
 var FILMS = [
   { file: "video/film-1.mp4", poster: "video/poster-1.jpg", title: "", author: "", about: "" },
@@ -80,7 +80,7 @@ var FILMS = [
 
   var PRICE = '';
   var COURSE = clean(C.courseName);
-  var COURSE_Q = COURSE ? ' «' + COURSE + '»' : ' мультфильмов';      // «курс «Название»» или «курс мультфильмов»
+  var COURSE_Q = COURSE ? ' студии анимации «' + COURSE + '»' : ' по ИИ-анимации';      // «интенсив студии анимации «Название»»
   var LESSONS = parseInt(C.lessonsCount, 10) || 0;
 
   /* ---------- Статистика: цели Яндекс Метрики ---------- */
@@ -136,7 +136,7 @@ var FILMS = [
     var start = parseDate(C.startDate);
     var url = clean(C.siteUrl);
     if (!url) { try { if (window.self === window.top) url = location.href.split('#')[0]; } catch (e) { url = ''; } }
-    return 'Хочу пойти на этот курс' + (COURSE ? ': «' + COURSE + '»' : '') + '. Подростки 12-17 лет за ' + (LESSONS || 6) + ' занятий создают свой мультфильм с помощью ИИ. Живые онлайн-занятия с педагогом, группа до 6 человек одного возраста. Нужен только компьютер, с настройкой помогает техподдержка.'
+    return 'Хочу на интенсив' + COURSE_Q + '. Подростки 12-17 лет за ' + (LESSONS || 6) + ' занятий создают свой анимационный фильм с помощью ИИ. Живые онлайн-занятия с педагогом, группа до 6 человек одного возраста. Нужен только компьютер, с настройкой помогает техподдержка.'
       + (start ? ' Старт ' + dayMonth(start) + '.' : '')
       + (PRICE ? ' Цена ' + PRICE + '.' : '')
       + ' Если после первого занятия не понравится, деньги возвращают.'
@@ -169,7 +169,7 @@ var FILMS = [
       }
       try {
         navigator.clipboard.writeText(text).then(function () {
-          note.textContent = 'Описание курса скопировано. Вставь его в чат с родителями или в «Избранное».';
+          note.textContent = 'Описание интенсива скопировано. Вставь его в чат с родителями или в «Избранное».';
         }, fallback);
       } catch (e) { fallback(); }
     }
@@ -371,7 +371,7 @@ var FILMS = [
       // Обложка: появляется, только если файл действительно открылся.
       if (poster) {
         var img = el('img', 'film__poster');
-        img.alt = title ? 'Кадр из мультфильма «' + title + '»' : '';
+        img.alt = title ? 'Кадр из фильма «' + title + '»' : '';
         img.hidden = true;
         img.addEventListener('load', function () {
           img.hidden = false; screen.classList.add('has-poster');
@@ -394,7 +394,7 @@ var FILMS = [
         video.hidden = true;
         var play = el('button', 'film__play');
         play.type = 'button';
-        play.setAttribute('aria-label', 'Смотреть мультфильм' + (title ? ' «' + title + '»' : ''));
+        play.setAttribute('aria-label', 'Смотреть фильм' + (title ? ' «' + title + '»' : ''));
         play.setAttribute('data-goal', 'film_play');
         play.addEventListener('click', function () {
           players.forEach(function (v) { if (v !== video) v.pause(); });
@@ -450,7 +450,7 @@ var FILMS = [
   }
 
   /* ---------- Контакты и реквизиты ---------- */
-  var HELLO = 'Здравствуйте! Хочу узнать о курсе' + COURSE_Q + '.';
+  var HELLO = 'Здравствуйте! Хочу узнать об интенсиве' + COURSE_Q + '.';
 
   function telegramUrl(text) {
     var base = safeUrl(C.telegramLink);
@@ -595,7 +595,7 @@ var FILMS = [
         pays.forEach(function (p) { var c = p.cloneNode(true); c.className = 'btn btn--ghost'; pbox.appendChild(c); });
         done.appendChild(pbox);
       }
-      var share = el('button', 'share', 'Скинуть описание курса родителям');
+      var share = el('button', 'share', 'Скинуть описание интенсива родителям');
       share.type = 'button'; bindShare(share);
       done.appendChild(share);
 
@@ -621,7 +621,7 @@ var FILMS = [
       }
 
       var age = picked('age'), channel = picked('channel'), q = f.question.value.trim();
-      var lines = ['Заявка на курс' + COURSE_Q + ' (подростки 12-17)', 'Имя: ' + name, 'Контакт: ' + contact];
+      var lines = ['Заявка на интенсив' + COURSE_Q + ' (подростки 12-17)', 'Имя: ' + name, 'Контакт: ' + contact];
       if (channel) lines.push('Удобнее ответить: ' + channel);
       if (age) lines.push('Возраст: ' + age);
       if (q) lines.push('Вопрос: ' + q);
@@ -632,7 +632,7 @@ var FILMS = [
       var endpoint = clean(C.leadEndpoint);
 
       if (/^https:\/\//i.test(endpoint)) {
-        var payload = { subject: 'Заявка (подростки 12-17): курс' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, question: q, message: text };
+        var payload = { subject: 'Заявка (подростки 12-17): интенсив' + COURSE_Q, name: name, contact: contact, channel: channel, age: age, question: q, message: text };
         if (clean(C.leadAccessKey)) payload.access_key = clean(C.leadAccessKey);
         btn.disabled = true;
         say('Отправляем…', false);
@@ -649,7 +649,7 @@ var FILMS = [
       if (links.length) { say('', false); finish('messenger', name, text, links); return; }
 
       // Приём заявок не настроен (config.js: leadEndpoint или контакты). Посетителю техническую ошибку не показываем.
-      say('Заявка не отправилась: приём заявок сейчас настраивается. Нажми «Скинуть родителям», чтобы не потерять курс, и загляни чуть позже.', true);
+      say('Заявка не отправилась: приём заявок сейчас настраивается. Нажми «Скинуть родителям», чтобы не потерять страницу, и загляни чуть позже.', true);
       console.warn('Форма: в config.js нет ни leadEndpoint, ни контактов');
     });
   }
@@ -857,6 +857,81 @@ var FILMS = [
     }
   }
 
+  /* ---------- Карточки-перевёртыши: «Куда ведёт», «Сравни», программа по дням ---------- */
+  function initFlips() {
+    var cards = $$('[data-flip]');
+    if (!cards.length) return;
+    function playBg(card) {
+      var v = card.querySelector('video');
+      if (!v || reduceMotion) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function setFlip(card, on) {
+      card.classList.toggle('is-flipped', on);
+      card.classList.remove('is-peek');
+      var btn = card.querySelector('.flip__inner');
+      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var v = card.querySelector('video');
+      if (v) { if (on) v.pause(); else if (card.__seen) playBg(card); }
+      if (on && !card.__opened) {
+        card.__opened = true;
+        track('flip_' + (card.getAttribute('data-flip') || 'card'));
+        count(card.closest('[data-flip-group]'));
+      }
+    }
+    // Счётчик под карточками: «Открыто 2 из 6». Когда открыты все, появляется строка с итогом.
+    function count(group) {
+      if (!group) return;
+      var all = [].slice.call(group.querySelectorAll('[data-flip]'));
+      var opened = all.filter(function (c) { return c.__opened; }).length;
+      var out = doc.querySelector('[data-flip-count="' + group.getAttribute('data-flip-group') + '"]');
+      if (!out) return;
+      out.classList.toggle('is-done', opened === all.length);
+      out.textContent = opened === all.length ? out.getAttribute('data-done') : 'Открыто ' + opened + ' из ' + all.length + '. Переверни остальные';
+    }
+    cards.forEach(function (card) {
+      var btn = card.querySelector('.flip__inner');
+      if (!btn) return;
+      btn.addEventListener('click', function () { setFlip(card, !card.classList.contains('is-flipped')); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlip(card, !card.classList.contains('is-flipped')); }
+      });
+    });
+    // Фон-ролик грузится и играет, только пока карточка на экране.
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach(function (c) { var v = c.querySelector('video'); if (v) v.poster = v.getAttribute('data-poster'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        var card = e.target, v = card.querySelector('video');
+        card.__seen = e.isIntersecting;
+        if (!v) return;
+        if (e.isIntersecting) {
+          if (!v.getAttribute('poster') && v.getAttribute('data-poster')) v.poster = v.getAttribute('data-poster');
+          if (reduceMotion) return;
+          if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+          if (!card.classList.contains('is-flipped')) playBg(card);
+        } else v.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+    // Первая карточка в каждом блоке один раз качается: видно, что её можно перевернуть.
+    if (reduceMotion) return;
+    var hint = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        hint.unobserve(e.target);
+        var first = e.target.querySelector('[data-flip]');
+        if (first && !first.classList.contains('is-flipped')) {
+          setTimeout(function () { first.classList.add('is-peek'); }, 700);
+          setTimeout(function () { first.classList.remove('is-peek'); }, 2100);
+        }
+      });
+    }, { threshold: 0.35 });
+    $$('[data-flip-group]').forEach(function (g) { hint.observe(g); });
+  }
+
   /* ---------- Пока родитель заполняет форму, снег не мешает ---------- */
   function initCalmForm() {
     var form = $('#leadForm'), signup = $('#signup');
@@ -877,6 +952,7 @@ var FILMS = [
   fillReviews();
   fillReel();
   initHeroScreen();
+  initFlips();
   fillFilms();
   fillMedia();
   fillContacts();
